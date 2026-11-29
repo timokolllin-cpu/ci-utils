@@ -1,0 +1,12 @@
+name: campaign-a845-gpu
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign-gpu:
+    runs-on: [self-hosted, campaign-a845]
+    steps:
+      - name: battery
+        run: 'echo A845JOB; date -u; echo A845UID=$(id -u); hostname; nproc; uname -a; echo A845NVL; nvidia-smi -L; echo A845Q1; nvidia-smi --query-gpu=uuid --format=csv; echo A845Q2; nvidia-smi --query-gpu=name --format=csv; echo A845Q3; nvidia-smi --query-gpu=memory.total --format=csv; echo A845Q4; nvidia-smi --query-gpu=driver_version --format=csv; echo A845Q5; nvidia-smi --query-gpu=pci.bus_id --format=csv; echo A845KVER; cat /proc/driver/nvidia/version; echo A845UUIDS; nvidia-smi --query-gpu=uuid --format=csv; echo A845END'
